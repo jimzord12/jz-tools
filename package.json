@@ -1,0 +1,51 @@
+{
+  "name": "jz-tools",
+  "version": "0.1.0",
+  "description": "Reusable personal CLI tools by Jimzord Stam",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "jz": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "bun --watch src/cli.ts",
+    "build": "pkgroll --clean-dist",
+    "check": "biome check .",
+    "format": "biome format --write .",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run check && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "@types/bun": "latest",
+    "biome": "latest",
+    "pkgroll": "latest",
+    "typescript": "latest"
+  },
+  "dependencies": {
+    "commander": "latest",
+    "picocolors": "latest",
+    "zod": "latest"
+  }
+}

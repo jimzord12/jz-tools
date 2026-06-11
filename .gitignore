@@ -1,34 +1,69 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Build outputs — pkgroll
 dist/
-build/
-out/
-coverage/
 *.tsbuildinfo
 
+# Declaration and source maps (produced by pkgroll with declarationMap/sourceMap)
+*.d.ts.map
+*.d.cts.map
+*.d.mts.map
+*.js.map
+*.mjs.map
+*.cjs.map
+
+# Stray compiled JS from accidental bare tsc runs
+src/**/*.js
+src/**/*.mjs
+src/**/*.cjs
+src/**/*.d.ts
+src/**/*.d.cts
+src/**/*.d.mts
+test/**/*.js
+test/**/*.mjs
+test/**/*.cjs
+scripts/**/*.js
+scripts/**/*.mjs
+scripts/**/*.cjs
+
+# Bun runtime
+.bun/
+bun.lockb
+coverage/
+.bun-debug.log
+*.heapsnapshot
+*.cpuprofile
+bun-profile.*
+bun-crash-*.log
+.bun_repl_history
+.bun-sandbox/
+
+# Alternative package manager lockfiles (project uses Bun only)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# npm publish artifacts
+*.tgz
+package/
+
 # Logs
-logs/
 *.log
-npm-debug.log*
-pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
 # Environment files
 .env
 .env.*
 !.env.example
 
-# Editor and OS files
-.DS_Store
-Thumbs.db
+# Editor directories and files
 .vscode/
 .idea/
 *.swp
+*.swo
+*~
 
-# Local caches
-.cache/
-.temp/
-.tmp/
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
