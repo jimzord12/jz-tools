@@ -14,11 +14,22 @@ export function createRenameBranchCommand(): Command {
   const command = new Command('rename-branch');
 
   command
-    .description('Safely rename a Git branch locally and on the remote')
+    .description(`Safely rename a Git branch locally and on the remote.
+
+Performs the full rename sequence: validates the old branch exists
+and is not the default branch, renames locally, pushes the new name
+to the remote, and deletes the old remote branch. Prints team-update
+instructions on success.
+
+Examples:
+  jz-tools git rename-branch old-feature new-feature
+  jz-tools git rename-branch old-feature new-feature --remote upstream
+  jz-tools git rename-branch old-feature new-feature --base develop
+  jz-tools git rename-branch old-feature new-feature --dry-run`)
     .argument('<oldBranch>', 'The existing local branch name')
     .argument('<newBranch>', 'The new branch name')
     .option('-r, --remote <remote>', 'Remote name', 'origin')
-    .option('-b, --base <branch>', 'Base branch teammates should switch to', 'main')
+    .option('-b, --base <branch>', 'Base branch for team-update instructions', 'main')
     .option('--dry-run', 'Print git commands without executing them', false)
     .action((oldBranch, newBranch, options) => {
       try {
@@ -48,7 +59,7 @@ export function createRenameBranchCommand(): Command {
       }
     });
 
-  const git = new Command('git').description('Git-related utilities');
+  const git = new Command('git').description('Git utilities (rename-branch, etc.)');
   git.addCommand(command);
 
   return git;

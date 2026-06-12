@@ -5,14 +5,14 @@ describe('CLI smoke', () => {
     const proc = Bun.spawnSync(['bun', 'run', 'src/cli.ts', '--version'], {
       cwd: import.meta.dir + '/..',
     });
-    expect(proc.stdout?.toString().trim()).toBe('0.1.0');
+    expect(proc.stdout?.toString().trim()).toBe('0.2.0');
   });
 
   test('--help flag returns help text', () => {
     const proc = Bun.spawnSync(['bun', 'run', 'src/cli.ts', '--help'], {
       cwd: import.meta.dir + '/..',
     });
-    expect(proc.stdout?.toString()).toContain('Reusable CLI tools');
+    expect(proc.stdout?.toString()).toContain('Personal CLI tools');
     expect(proc.exitCode).toBe(0);
   });
 

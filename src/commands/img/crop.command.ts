@@ -13,7 +13,18 @@ export function createCropCommand(): Command {
   const command = new Command('crop');
 
   command
-    .description('Crop an image by removing pixels from one or more sides')
+    .description(`Crop an image by removing pixels from one or more sides.
+
+Supports pixels (50 or 50px) and percentages (10%). Percentages are
+relative to the image dimension (height for --top/--bottom, width for
+--left/--right). At least one side must be specified.
+
+The output file defaults to <name>-cropped.<ext> in the same directory.
+
+Examples:
+  jz-tools img crop photo.png --bottom 25%          Remove bottom 25%
+  jz-tools img crop photo.png --top 50 --bottom 50  Remove 50px from top and bottom
+  jz-tools img crop photo.png --left 10% --right 10% --output trimmed.png`)
     .argument('<image>', 'Path to the image file')
     .option('-t, --top <amount>', 'Amount to crop from the top')
     .option('-b, --bottom <amount>', 'Amount to crop from the bottom')
