@@ -1,6 +1,6 @@
 {
   "name": "@jimzord12/jz-tools",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Reusable personal CLI tools by Jimzord Stam",
   "license": "MIT",
   "type": "module",
