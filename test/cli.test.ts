@@ -5,7 +5,7 @@ describe('CLI smoke', () => {
     const proc = Bun.spawnSync(['bun', 'run', 'src/cli.ts', '--version'], {
       cwd: import.meta.dir + '/..',
     });
-    expect(proc.stdout?.toString().trim()).toBe('0.2.0');
+    expect(proc.stdout?.toString().trim()).toBe('0.3.0');
   });
 
   test('--help flag returns help text', () => {
