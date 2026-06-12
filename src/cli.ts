@@ -6,7 +6,7 @@ import { registerCommands } from './commands/index.js';
 const program = new Command();
 
 program
-  .name('jz')
+  .name('jz-tools')
   .description('Reusable CLI tools for local development workflows')
   .version('0.1.0');
 

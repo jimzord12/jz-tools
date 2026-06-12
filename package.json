@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "jz": "dist/cli.js"
+    "jz-tools": "dist/cli.js"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -46,6 +46,7 @@
   "dependencies": {
     "commander": "latest",
     "picocolors": "latest",
+    "sharp": "^0.35.1",
     "zod": "latest"
   }
 }
